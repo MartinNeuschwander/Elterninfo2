@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elterninformation Formular</title>
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 30px 50px;
+    color: #222;
+    background: #fefefe;
+  }
+  h2 {
+    border-bottom: 3px solid #444;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #333;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.2em;
+  }
+  td, th {
+    border: 1px solid #444;
+    padding: 8px 12px;
+    vertical-align: top;
+  }
+  .header-table td {
+    border: 1px solid #444;
+  }
+  .header-table input[type="text"],
+  .header-table input[type="date"],
+  textarea,
+  input[type="text"].signature-field,
+  input[type="text"].short-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    font-size: 1em;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .header-table input[type="text"]:focus,
+  .header-table input[type="date"]:focus,
+  textarea:focus,
+  input[type="text"].signature-field:focus,
+  input[type="text"].short-input:focus {
+    border-color: #0078d7;
+    outline: none;
+  }
+  textarea {
+    min-height: 70px;
+    resize: vertical;
+    font-family: inherit;
+  }
+  .consequence-table th {
+    background-color: #d3d3d3;
+    font-weight: 700;
+    text-align: left;
+  }
+  .consequence-table td.checkbox-cell {
+    width: 30px;
+    text-align: center;
+  }
+  .consequence-table input[type="text"].short-input {
+    width: 60px;
+  }
+  .signature-row td {
+    border: none;
+    padding-top: 50px;
+    font-style: italic;
+    font-size: 0.9em;
+  }
+  .signature-label {
+    font-weight: normal;
+    font-style: italic;
+    text-align: center;
+    margin-top: 6px;
+    color: #555;
+  }
+  button.print-button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 3px 6px rgba(0,120,215,0.4);
+    transition: background-color 0.3s;
+  }
+  button.print-button:hover {
+    background-color: #005fa3;
+  }
+  p.bold-text {
+    font-weight: 700;
+    margin-top: 1em;
+  }
+</style>
+</head>
+<body>
+
+<h2>Elterninformation</h2>
+
+<table class="header-table" role="presentation">
+  <tbody>
+  <tr>
+    <td>Name des Schülers:<br>
+      <input type="text" name="schuelername" placeholder="Name eingeben" />
+    </td>
+    <td>Klasse:<br>
+      <input type="text" name="klasse" placeholder="Klasse eingeben" />
+    </td>
+  </tr>
+  <tr>
+    <td>Ausgegeben am:<br>
+      <input type="date" name="ausgegeben_am" />
+    </td>
+    <td>Ausgegeben von:<br>
+      <input type="text" name="ausgegeben_von" placeholder="Name Lehrkraft" />
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<p>Sehr geehrte Eltern, sehr geehrte Betreuer*innen,</p>
+
+<p>Ihr Kind hat heute folgenden groben Regelverstoß begangen:</p>
+<textarea name="regelverstoß" placeholder="Beschreibung hier eingeben..."></textarea>
+
+<p>Dieses Verhalten hat folgende Konsequenzen:</p>
+
+<table class="consequence-table" role="presentation">
+  <thead>
+    <tr>
+      <th style="width: 40px;">x</th>
+      <th>Konsequenz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="checkbox-cell"><input type="checkbox" name="konsequenz1" /></td>
+      <td>Erteilung des <input type="text" name="strafpunkt" class="short-input" /> Strafpunkts laut Maßnahmenkatalog</td>
+    </tr>
+    <tr>
+      <td class="checkbox-cell"><input type="checkbox" name="konsequenz2" /></td>
+      <td>Bearbeitung eines Bogens zur Verhaltensreflektion in der GTA-Stunde in Begleitung einer Lehrkraft</td>
+    </tr>
+    <tr>
+      <td class="checkbox-cell"><input type="checkbox" name="konsequenz3" /></td>
+      <td>Teilnahme an einer Streitschlichtung</td>
+    </tr>
+    <tr>
+      <td class="checkbox-cell"><input type="checkbox" name="konsequenz4" /></td>
+      <td>Nacharbeit des verpassten Unterrichtsstoffs (Die Lehrkraft behält sich vor, diese zu bewerten.)</td>
+    </tr>
+    <tr>
+      <td class="checkbox-cell"><input type="checkbox" name="konsequenz5" /></td>
+      <td>Unentschuldigte Fehlstunde</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="bold-text">Bitte klären und besprechen Sie diesen Vorfall und die Konsequenzen mit Ihrem Kind.</p>
+
+<table style="width: 100%; margin-top: 40px;" role="presentation">
+  <tbody>
+  <tr class="signature-row">
+    <td>
+      <input type="text" class="signature-field" name="lehrkraft_unterschrift" placeholder="Unterschrift ausstellende Lehrkraft" />
+      <div class="signature-label">(Unterschrift ausstellende Lehrkraft)</div>
+    </td>
+    <td>
+      <input type="text" class="signature-field" name="eltern_unterschrift" placeholder="Unterschrift Eltern/Betreuer*innen" />
+      <div class="signature-label">(Unterschrift Eltern/Betreuer*innen)</div>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<button class="print-button" onclick="window.print()">Als PDF drucken</button>
+
+</body>
+</html>
